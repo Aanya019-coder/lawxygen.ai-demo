@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital,wght@0,400;1,400&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-court-void: #000000;
+  --color-court-primary: #050505;
+  --color-court-secondary: #0A0A0A;
+  --color-court-elevated: #121212;
+  --color-court-border: #3D3526;
+  --color-court-parchment: #EDE0C4;
+  --color-court-muted: #9A8C6E;
+  --color-court-gold: #B8973A;
+  --color-court-gold-bright: #D4AF50;
+  --color-court-crimson: #8B1A1A;
+  --color-court-marble: #2A2825;
+
+  --font-fell: "IM Fell English", serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-crimson: "Crimson Text", serif;
+
+  --animate-float-slow: floatUp 8s ease-in-out infinite;
+  --animate-glow-pulse: glowPulse 3s ease-in-out infinite;
+  --animate-dust-drift: dustDrift 12s linear infinite;
+  --animate-scale-reveal: scaleReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes floatUp {
+
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+
+    33% {
+      transform: translateY(-12px) rotate(1.5deg);
+    }
+
+    66% {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+  }
+
+  @keyframes glowPulse {
+
+    0%,
+    100% {
+      text-shadow: 0 0 20px #B8973A40;
+    }
+
+    50% {
+      text-shadow: 0 0 40px #B8973A90, 0 0 80px #B8973A30;
+    }
+  }
+
+  @keyframes dustDrift {
+    0% {
+      transform: translateY(100vh) translateX(0px) rotate(0deg);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 0.6;
+    }
+
+    100% {
+      transform: translateY(-20vh) translateX(40px) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes scaleReveal {
+    0% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    100% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  --background-image-court-gradient: linear-gradient(160deg, #050505 0%, #000000 50%, #020202 100%);
+  --background-image-gold-rule: linear-gradient(90deg, transparent, #B8973A, transparent);
+  --background-image-wood-grain: repeating-linear-gradient(92deg, transparent 0px, transparent 3px, rgba(184, 151, 58, 0.03) 3px, rgba(184, 151, 58, 0.03) 4px);
+
+  --shadow-gold-glow: 0 0 30px rgba(184, 151, 58, 0.2);
+  --shadow-gold-strong: 0 0 60px rgba(184, 151, 58, 0.4);
+  --shadow-court-card: 0 8px 40px rgba(0, 0, 0, 0.6),
+  inset 0 1px 0 rgba(184, 151, 58, 0.1);
+}
+
+@utility gold-rule {
+  width: 100%;
+  height: 1px;
+  background-image: var(--background-image-gold-rule);
+  opacity: 0.4;
+}
+
+@utility court-card {
+  background-color: var(--color-court-secondary);
+  border: 1px solid var(--color-court-border);
+  border-radius: 0.125rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(184, 151, 58, 0.1);
+}
+
+@utility text-gold-glow {
+  text-shadow: 0 0 20px rgba(184, 151, 58, 0.5);
+}
+
+@utility btn-gold {
+  background-color: var(--color-court-gold);
+  color: var(--color-court-void);
+  font-family: var(--font-cinzel);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-gold-glow);
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+
+  &:hover {
+    background-color: var(--color-court-gold-bright);
+    box-shadow: var(--shadow-gold-strong);
+  }
+}
+
+@utility verdict-badge {
+  font-family: var(--font-cinzel);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-court-gold);
+  border: 1px solid rgba(184, 151, 58, 0.3);
+  padding: 0.25rem 0.75rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-court-void);
+    color: var(--color-court-parchment);
+    font-family: var(--font-crimson);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: var(--background-image-wood-grain);
+  }
+
+  ::selection {
+    background-color: var(--color-court-gold);
+    color: var(--color-court-void);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0F;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #3D3526, #B8973A40);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8973A60;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fell);
+  }
+}
